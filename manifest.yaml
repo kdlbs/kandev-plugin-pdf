@@ -1,0 +1,26 @@
+id: kandev-plugin-pdf
+api_version: 2
+version: "0.1.0"
+display_name: PDF viewer
+description: Read, search and copy text from PDF documents in file tabs and chat.
+author: kdlbs
+repo_url: "https://github.com/kdlbs/kandev-plugin-pdf"
+categories: [tools]
+# First host tag containing the file viewer registration and chat mount.
+min_kandev_version: "0.103.0"
+runtime:
+  type: binary
+  executables:
+    linux-amd64: server/plugin-linux-amd64
+    linux-arm64: server/plugin-linux-arm64
+    darwin-amd64: server/plugin-darwin-amd64
+    darwin-arm64: server/plugin-darwin-arm64
+    windows-amd64: server/plugin-windows-amd64.exe
+capabilities: {}
+ui:
+  bundle: /ui/bundle.js
+  styles: [/ui/viewer.css]
+  file_viewers:
+    - id: pdf
+      title: PDF viewer
+      extensions: [pdf]

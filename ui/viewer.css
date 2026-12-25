@@ -1,0 +1,176 @@
+.pdf-reader {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  flex-direction: column;
+  color: var(--foreground);
+  font-size: 12px;
+  background: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.pdf-reader > p {
+  margin: auto;
+  padding: 16px;
+  max-width: 32rem;
+  text-align: center;
+}
+.pdf-reader[data-compact="true"] .pdf-bar {
+  order: 2;
+  padding-bottom: max(4px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  border-bottom: 0;
+}
+.pdf-reader .pdf-bar {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+.pdf-reader .pdf-bar [role="alert"] {
+  flex-basis: 100%;
+  text-align: center;
+  color: var(--destructive);
+}
+.pdf-reader .pdf-bar .pdf-btn {
+  color: inherit;
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.pdf-reader .pdf-btn[aria-pressed="true"] {
+  background: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.pdf-reader .pdf-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.pdf-reader input {
+  height: 28px;
+}
+.pdf-reader .pdf-page {
+  text-align: center;
+  width: 46px;
+  padding: 2px;
+  font-size: inherit;
+}
+.pdf-reader .pdf-total {
+  white-space: nowrap;
+  margin-inline: 3px;
+}
+.pdf-reader .pdf-scale {
+  text-align: center;
+  min-width: 38px;
+}
+.pdf-reader .pdf-query {
+  flex: 1;
+  min-width: 64px;
+  max-width: 20rem;
+}
+.pdf-reader .pdf-search [role="status"] {
+  padding-inline: 6px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.pdf-reader[data-compact="true"] .pdf-search [role="status"]:not(:empty) {
+  flex-basis: 100%;
+  text-align: center;
+}
+.pdf-reader :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.pdf-reader .pdf-view {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  padding: 12px;
+  touch-action: pan-x pan-y;
+  user-select: text;
+  isolation: isolate;
+}
+.pdf-reader .pdf-sheet {
+  background: white;
+  position: relative;
+  flex: none;
+  margin: 0 auto 12px;
+  outline: 1px solid rgb(0 0 0 / 10%);
+  outline-offset: -1px;
+}
+.pdf-reader .pdf-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pdf-reader .pdf-text {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  text-align: left;
+  color-scheme: only light;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  transform-origin: 0 0;
+  forced-color-adjust: none;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.pdf-reader .pdf-text :is(span, br) {
+  position: absolute;
+  white-space: pre;
+  color: transparent;
+  cursor: text;
+  transform-origin: 0 0;
+  user-select: text;
+  -webkit-user-select: text;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1))
+    scale(var(--min-font-size-inv));
+}
+.pdf-reader .pdf-text span::selection {
+  background: rgb(37 99 235 / 30%);
+  color: transparent;
+}
+.pdf-reader .pdf-hit {
+  position: absolute;
+  background: rgb(255 186 0 / 40%);
+  outline: 1px solid #aa6700;
+  pointer-events: none;
+}
+@media (width < 768px), (pointer: coarse) {
+  .pdf-reader .pdf-bar {
+    gap: 0;
+    padding: 0;
+  }
+  .pdf-reader .pdf-bar .pdf-btn {
+    width: 44px;
+    height: 44px;
+    border: 4px solid transparent;
+    background-clip: padding-box;
+  }
+  .pdf-reader input {
+    height: 44px;
+    font-size: 16px;
+  }
+  .pdf-reader .pdf-page {
+    font-size: 16px;
+    min-width: 44px;
+  }
+}
